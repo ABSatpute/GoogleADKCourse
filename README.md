@@ -1,35 +1,54 @@
 # Google ADK Course 🚀
 
-A hands-on learning repository for building AI agents with the **Google Agent Development Kit (ADK)**. It follows the [CampusX](https://www.youtube.com/@campusx-official) Google ADK playlist, with each folder being a small, runnable project that builds on the previous one.
+A hands-on learning repository where I build AI agents step by step using the **Google Agent Development Kit (ADK)**. Every folder is a small, runnable project, and each one adds a new concept on top of the previous one — just like a proper course, from hello-world basics all the way to a full coding agent.
 
-> This is a personal learning log. I keep adding new agents and examples here as I progress through the course, so the repo will grow over time.
+> This is my personal learning log. I'll keep adding new agents and examples as I go, so the repo will grow over time.
 
 ---
 
-## 📚 What's inside
+## 🧠 What is Google ADK?
 
-| Folder | What it demonstrates |
-| ------ | -------------------- |
-| [`akash_bot`](./akash_bot) | Minimal `LlmAgent` powered by Groq (`gpt-oss-120b`) through `LiteLlm`. |
-| [`google_bot`](./google_bot) | Built-in `google_search` tool for up-to-date answers. |
-| [`world_clock_agent`](./world_clock_agent) | A custom **function tool** that returns the time for any IANA timezone. |
-| [`tavily_search_agent`](./tavily_search_agent) | Web search with **Tavily**, wrapped for ADK via `LangchainTool`. |
-| [`combined_tools_agent`](./combined_tools_agent) | One agent combining a function tool + a third-party (Tavily) tool. |
-| [`code_execution_agent`](./code_execution_agent) | `BuiltInCodeExecutor` so the agent can write and run Python. |
-| [`structured_output_agent`](./structured_output_agent) | **Pydantic** `output_schema` to extract structured student enquiries. |
-| [`ticket_classifier_agent`](./ticket_classifier_agent) | Structured-output ticket classifier using Gemini. |
-| [`course_refund_agent`](./course_refund_agent) | Multi-tool refund workflow backed by SQLite, using `ToolContext` and session state. |
-| [`session_runner_demo`](./session_runner_demo) | Using the `Runner` + `InMemorySessionService` programmatically. |
-| [`runner_chatbot_demo`](./runner_chatbot_demo) | Streamlit chatbot with persistent sessions via `DatabaseSessionService`. |
-| [`mcp_agent`](./mcp_agent) | **MCP toolsets**: filesystem server + GitHub MCP server. |
-| [`coding_agent`](./coding_agent) | A coding agent with filesystem MCP, a custom shell MCP server, tests, and GitHub tools (with approval gating). |
+**ADK (Agent Development Kit)** is Google's open-source framework for building AI agents.
+
+Think of it like this:
+
+- A normal LLM answers a single question.
+- An **agent** is an LLM that can also **use tools**, **remember conversations**, **call APIs**, **run code**, and **make decisions** to finish a task.
+
+In ADK everything revolves around three simple ideas:
+
+1. **Agent** — the brain. It has a model, an instruction (its job), and a list of tools.
+2. **Tool** — something the agent can do. It can be a normal Python function, a built-in tool (like Google Search), a third-party tool (like Tavily), an MCP server, or a code executor.
+3. **Session / Runner** — the memory and the loop. A **session** stores the conversation, and the **runner** connects an agent to a session so it can keep talking.
+
+Once these three click, everything else in this repo is just variations of the same pattern. 👇
+
+---
+
+## 📚 What's inside (and what each one teaches)
+
+| Folder | Concept | In plain words |
+| ------ | ------- | -------------- |
+| [`akash_bot`](./akash_bot) | Basic agent | The smallest possible `LlmAgent`, powered by Groq through `LiteLlm`. |
+| [`google_bot`](./google_bot) | Built-in tool | Gives the agent Google Search so it can answer with fresh information. |
+| [`world_clock_agent`](./world_clock_agent) | Function tool | A normal Python function the agent can call to get the time anywhere. |
+| [`tavily_search_agent`](./tavily_search_agent) | Third-party tool | Web search using Tavily, wrapped for ADK with `LangchainTool`. |
+| [`combined_tools_agent`](./combined_tools_agent) | Multiple tools | One agent using a function tool **and** a third-party tool together. |
+| [`code_execution_agent`](./code_execution_agent) | Code execution | Lets the agent write and run Python using `BuiltInCodeExecutor`. |
+| [`structured_output_agent`](./structured_output_agent) | Structured output | Uses a Pydantic `output_schema` so replies come back as clean data. |
+| [`ticket_classifier_agent`](./ticket_classifier_agent) | Structured output | Turns messy support messages into structured tickets with Gemini. |
+| [`course_refund_agent`](./course_refund_agent) | Workflow + state | A multi-tool refund flow backed by SQLite, using `ToolContext`. |
+| [`session_runner_demo`](./session_runner_demo) | Runner & sessions | How `Runner` + `InMemorySessionService` work under the hood. |
+| [`runner_chatbot_demo`](./runner_chatbot_demo) | Persistent sessions | A Streamlit chatbot that remembers chats with `DatabaseSessionService`. |
+| [`mcp_agent`](./mcp_agent) | MCP tools | Connects to filesystem + GitHub MCP servers through `McpToolset`. |
+| [`coding_agent`](./coding_agent) | Putting it all together | A real coding agent: files, shell, tests, GitHub — with approval gating. |
 
 ---
 
 ## ✅ Prerequisites
 
 - **Python 3.11+**
-- **Node.js / npx** (only for the MCP-based agents: `mcp_agent`, `coding_agent`)
+- **Node.js / npx** (only needed for the MCP agents: `mcp_agent`, `coding_agent`)
 - API keys for the services you want to use (Google Gemini, Groq, NVIDIA NIM, Tavily, GitHub)
 
 ---
@@ -74,7 +93,7 @@ cp .env.example akash_bot/.env
 
 ## ▶️ Running an agent
 
-Most agents are standard ADK packages, so you can launch the built-in dev UI from the repo root and pick the agent you want:
+Most agents are standard ADK packages. Start the dev UI from the repo root and pick whichever agent you want to play with:
 
 ```bash
 adk web
@@ -92,7 +111,7 @@ adk run world_clock_agent
 Some demos are run directly:
 
 ```bash
-# Programmatic Runner + in-memory sessions
+# Runner + in-memory sessions
 python session_runner_demo/run_agent.py
 
 # Streamlit chatbot with persistent sessions
@@ -123,14 +142,9 @@ adk run course_refund_agent
 - [x] Streamlit UI
 - [x] MCP toolsets (filesystem + GitHub)
 - [x] Coding agent with approval gating
-- [ ] More to come as I follow the playlist…
+- [ ] More to come…
 
 ---
-
-## 🙏 Credits
-
-- Learning material: [CampusX](https://www.youtube.com/@campusx-official) Google ADK playlist
-- Framework: [Google Agent Development Kit](https://google.github.io/adk-docs/)
 
 ## 📝 Note
 
